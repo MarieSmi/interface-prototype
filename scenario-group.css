@@ -1,0 +1,48 @@
+.df-panel .appearance-scenarios {
+  margin-bottom: -4px;
+}
+
+.appearance-scenarios summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px;
+  line-height: 16px;
+  cursor: pointer;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.appearance-scenarios summary::-webkit-details-marker {
+  display: none;
+}
+
+.appearance-scenarios summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin-top: 4.5px;
+  border: solid var(--text-label_text-color);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.appearance-scenarios[open] summary::after {
+  transform: rotate(135deg);
+}
+
+.appearance-scenarios__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bg-more .bg-gradient {
+  cursor: pointer;
+}
+
+.bg-more .bg-gradient:hover {
+  text-decoration: underline;
+}

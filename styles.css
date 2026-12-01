@@ -3,8 +3,9 @@
 @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: block; src: url("assets/fonts/Inter/Inter-roman.var.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 100 900; font-style: italic; font-display: block; src: url("assets/fonts/Inter/Inter-italic.var.woff2") format("woff2"); }
 @font-face { font-family: "Accordion-Font"; src: url("assets/fonts/Accordion-Font.ttf") format("truetype"); font-display: block; }
-@font-face { font-family: "cbuc-icons"; src: url("assets/fonts/cbuc-icons.ttf") format("truetype"); font-display: block; }
-@font-face { font-family: "cbuc-icons24"; src: url("assets/fonts/cbuc-icons24.ttf") format("truetype"); font-display: block; }
+/* иконки — из ui-kit 1.20.1 (fonts/, CbucIcons 1.6.3 из Saby): все прежние коды на месте, глифы новые */
+@font-face { font-family: "cbuc-icons"; src: url("assets/fonts/cbuc-icons-main.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "cbuc-icons24"; src: url("assets/fonts/cbuc-icons24-main.ttf") format("truetype"); font-display: block; }
 
 /* ---------- Токены (значения из Figma) ---------- */
 :root {
@@ -74,7 +75,8 @@
   --rp-accent: #db4200;
 
   /* фон контента — задаётся темой оформления: при смене фона тема меняет --content-bg и --cu-bg вместе */
-  --content-bg: #f8f8f8;                     /* фон за контентом: цвет или картинка, например url(...) center / cover #f8f8f8 */
+  --content-bg: #dad9e0;                     /* фон за страницей (поля вокруг неё): цвет или картинка; его меняет окно «Фон» */
+  --c-page: #f8f8f8;                         /* фон самой страницы (середина + ЦУ) — окно «Фон» его не меняет */
   --under-content: rgba(255, 255, 255, 0);   /* настройка-интерфейса/цвет-под-контентом (под информерами) */
   --cu-bg: transparent;                      /* настройка-интерфейса/цвет-цу — под ЦУ виден фон темы */
 
@@ -146,6 +148,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 .theme-btn:hover { background: var(--pill-hover); }
 .theme-btn:has(.is-active) { background: var(--pill-active); }
 .theme-btn__label { display: flex; align-items: center; height: 28px; padding: 0 6px 0 10px; }
+/* «Тема»: двойной кружок слева от подписи, кликается и ховерится вся кнопка целиком */
+.theme-btn--theme { align-items: center; padding: 1px; }
+.theme-btn--theme.is-active { background: var(--pill-active); }
+.theme-btn--theme .theme-btn__label { padding: 0 10px 0 6px; }
+.theme-dot {
+  flex: none; width: 20px; height: 20px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--swatch-border);
+  background: linear-gradient(to right, var(--dot-l, #fff) 50%, var(--dot-r, #fff) 50%);
+}
 .swatches { display: flex; align-items: center; }
 /* кружок: при наведении растёт до 32px на месте, поверх соседей (Figma 16369:59560) */
 .swatch { position: relative; width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 1px solid var(--swatch-border); margin-right: -4px; transition: transform .12s; }
@@ -153,9 +163,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .swatch:last-child { margin-right: 0; }
 /* без цвета (прозрачный аккордеон) — белый круг, перечёркнутый справа сверху влево вниз (Figma «нет фона»);
    шахматка — только для полупрозрачного цвета (.is-alpha, пока ни в одной теме) */
-.swatch.is-none, .tp-tile__sw i.is-none { background: linear-gradient(to bottom right, transparent calc(50% - .5px), #d2d6da calc(50% - .5px), #d2d6da calc(50% + .5px), transparent calc(50% + .5px)), #fff; }
-.swatch.is-alpha, .tp-tile__sw i.is-alpha { background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#d2d6da 0 25%, #fff 0 50%) 50% 50% / 8px 8px; }
-.tp-tile__sw i.is-alpha { background-size: auto, 6px 6px; }
+.swatch.is-none { background: linear-gradient(to bottom right, transparent calc(50% - .5px), #d2d6da calc(50% - .5px), #d2d6da calc(50% + .5px), transparent calc(50% + .5px)), #fff; }
+.swatch.is-alpha { background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#d2d6da 0 25%, #fff 0 50%) 50% 50% / 8px 8px; }
 
 .lang-btn { height: 30px; padding: 0 10px; align-items: center; transition: background-color .12s; }
 .lang-btn:hover, .lang-btn.is-active { background: var(--pill-hover); }
@@ -1539,8 +1548,10 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
   background: #fff; border-radius: 0 8px 0 0; box-shadow: 0 0 8px rgba(0, 0, 0, .06);
 }
 .tp-card::-webkit-scrollbar { display: none; }
-.tp-big { height: 181.333px; display: flex; justify-content: center; }
-.tp-big__frame { position: relative; width: 306px; height: 181.333px; overflow: hidden; border: 1px solid #eaeaea; border-radius: 6px; }
+/* большое превью на всю ширину карточки (474): 306×181 × 1.5425 внутри рамки 1px; до «Системные» 24px (6 + 8 + 10) */
+.tp-big { position: relative; padding-bottom: 6px; }
+.tp-big__frame { position: relative; display: block; height: 281.7px; overflow: hidden; border: 1px solid #eaeaea; border-radius: 8px; }
+.tp-big__frame > .tpv { transform: scale(1.5425); transform-origin: 0 0; }
 /* «Настроить» — кнопка translucent по центру превью, видна по наведению (Figma 16360:50512) */
 .tp-setup {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
@@ -1551,19 +1562,19 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .tp-big__frame:hover .tp-setup { opacity: 1; }
 .tp-group { position: sticky; top: -12px; z-index: 1; height: 46px; padding: 8px 0 6px; background: #fff; }
 .tp-group span { display: block; padding: 10px 0 5px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: -.1692px; text-transform: uppercase; color: #000; }
-.tp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 12px; }
+/* поля −4px гасят padding плашек: рамки плашек встают по краям большого превью и подписи группы */
+.tp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -4px; padding-bottom: 12px; }
 .tp-group[hidden], .tp-grid[hidden] { display: none; }
 
-/* плашка темы: кружки (аккордеон, акцент 1, акцент 2) и превью; ховер — рамка, выбранная — рамка и галочка */
+/* плашка темы: только превью (2 в ряд); в покое тонкая рамка, ховер — синяя рамка, выбранная — рамка и галочка */
 .tp-tile { display: block; min-width: 0; padding: 4px; text-align: left; }
 .tp-tile__wrap { position: relative; display: block; overflow: hidden; border-radius: 8px; }
-.tp-tile__wrap::after { content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: 8px; pointer-events: none; }
+.tp-tile__wrap::after { content: ""; position: absolute; inset: 0; border: 1px solid #eaeaea; border-radius: 8px; pointer-events: none; }
+.tp-tile:hover .tp-tile__wrap::after, .tp-tile.is-active .tp-tile__wrap::after { border-width: 2px; }
 .tp-tile:hover .tp-tile__wrap::after, .tp-tile.is-active .tp-tile__wrap::after { border-color: var(--info-border); }
 .tp-tile.is-active { cursor: default; }
-.tp-tile__sw { display: flex; padding: 4px 0 4px 6px; }
-.tp-tile__sw i { width: 16px; height: 16px; margin-right: -4px; border: 1px solid #d0d0d0; border-radius: 17px; background: var(--c); }
-.tp-tile__pv { display: block; height: 88.9px; overflow: hidden; } /* превью 306×181 × .4902 → ширина плашки 150 (карточка 474 / 3 − 8) */
-.tp-tile__pv .tpv { transform: scale(.4902); transform-origin: 0 0; }
+.tp-tile__pv { display: block; height: 138.1px; overflow: hidden; } /* превью 306×181 × .7614 → ширина плашки 233 ((карточка 474 + 8) / 2 − 8) */
+.tp-tile__pv .tpv { transform: scale(.7614); transform-origin: 0 0; }
 .tp-tile__check {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 100px;
   display: none; align-items: center; justify-content: center; background: #265fa1;
@@ -1575,6 +1586,7 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .tpv { position: relative; display: block; width: 306px; height: 181.333px; overflow: hidden; background: var(--pv-bg); }
 .tpv > i { position: absolute; display: block; }
 .tpv__veil { inset: 0; background: var(--pv-veil); }
+.tpv__page { left: 128px; top: 0; right: 0; bottom: 0; background: var(--pv-page); }
 .tpv__acc { left: 0; top: 0; width: 128px; height: 100%; background: var(--pv-acc); }
 .tpv__bird { left: 13px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: var(--pv-bird-bg); font: normal 22px/22px "cbuc-icons24"; color: var(--pv-bird); text-align: center; }
 .tpv__title { left: 46px; top: 19px; width: 52px; height: 7px; border-radius: 4px; background: var(--pv-title); }
@@ -1678,20 +1690,26 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 #themeSwatches .swatch { cursor: pointer; }
 
 /* ---------- Окно «Фон» (Figma 16385:63244) и «Картинка» (16385:62903) ---------- */
-/* «Фон»: подпись и кружок — одна кнопка, наведение на подпись увеличивает и кружок */
-.theme-btn--bg { cursor: pointer; }
-.theme-btn--bg:hover .swatch, .theme-btn--bg.is-active .swatch { z-index: 1; transform: scale(1.142857); }
+/* «Фон»: иконка заливки и подпись — одна кнопка, ховерится весь бабл */
+.theme-btn--bg { align-items: center; padding: 1px; }
+.theme-btn--bg .theme-btn__label { padding: 0 10px 0 2px; }
+.theme-btn--bg .theme-btn__ico { flex: none; width: 28px; height: 28px; } /* иконка в квадрате 28 — высота бабла как у «Темы» */
 .theme-btn--bg.is-active { background: var(--pill-active); }
 .swatch.is-img, .cw-pill.is-img { background: var(--c) center / cover; }
 .bg-win { width: 362px; }
-.bg-win .cw-title { padding-left: 16px; }
-.bg-back { display: none; flex: none; width: 28px; height: 28px; margin: 0 -10px 0 8px; align-self: center; border-radius: 50%; align-items: center; justify-content: center; background: #fff; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .1)); transition: filter .12s; }
-.bg-back img { display: block; margin-right: 1px; }
-.bg-back:hover { filter: drop-shadow(0 0 3px rgba(0, 0, 0, .1)) brightness(.97); }
-.bg-win.is-pic .bg-back { display: flex; }
-/* «Картинка»: заголовок по центру кнопки «‹» */
-.bg-win.is-pic .cw-title { align-self: center; padding-bottom: 0; line-height: 28px; }
-.bg-clip { color: #ccc; }
+.bg-win .cw-title { flex: none; align-self: center; padding: 0 0 0 16px; line-height: 28px; }
+/* тумблер «Цвет / Картинка» в шапке — как .pge-tumbler в ui-kit (components/pg-editors) */
+.bg-mid { flex: 1 1 auto; display: flex; align-items: center; padding-left: 8px; }
+.pge-tumbler { display: flex; gap: var(--offset-offset_3xs); padding: 1px; border-radius: 999px; background: var(--background-contrast-pale_color); }
+.pge-tumbler__item {
+  display: flex; align-items: center; height: 26px; padding: 0 var(--offset-offset_m); border-radius: 999px;
+  font-size: var(--font-font-size-font-size_l); color: var(--text-label_contrast_text-color); white-space: nowrap; cursor: pointer;
+}
+.pge-tumbler__item.is-active {
+  background: var(--background-background-color); color: var(--text-text-color); cursor: default;
+  box-shadow: 0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d);
+}
+/* вкладки окна: «Цвет» — значение и палитра; «Картинка» (.is-pic) — настройки картинки, если она задана фоном */
 .bg-pic, .bg-win.is-pic .bg-main { display: none; }
 .bg-win.is-pic .bg-pic { display: flex; }
 /* верхняя строка: цвет — HEX и прозрачность, градиент — «# начало → F8F8F8», картинка — только превью */
@@ -1705,9 +1723,23 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .bg-win .cw-presets { padding-top: 10px; }
 .bg-more { display: flex; gap: 21px; margin-top: 20px; padding-left: 0; }
 .bg-more span { color: #313e78; }
-.bg-win .cw-sw.is-grad { background: linear-gradient(var(--c), rgba(248, 248, 248, 0)), #fff; }
+/* прозрачный — шахматка (в палитре и в превью при прозрачности < 100%); «+» — другой цвет */
+.bg-win .cw-sw.is-clear { background: repeating-conic-gradient(#d2d6da 0 25%, #fff 0 50%) 50% 50% / 8px 8px; }
+.bg-win .cw-sw.is-add { position: relative; border-color: transparent; background: none; }
+.bg-win .cw-sw.is-add::before, .bg-win .cw-sw.is-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px; background: #5f6b8a; }
+.bg-win .cw-sw.is-add::after { transform: rotate(90deg); }
 /* каталог картинок 2 × 4 по 163 × 91, без прокрутки; по наведению — карандаш (открывает «Картинку») */
-.bg-cat { display: grid; grid-template-columns: repeat(2, 163px); grid-auto-rows: 91px; gap: 8px; padding: 12px; }
+/* меню «Загрузить» поверх окна фона (как в Saby): пункты и коллекция, прокручивается под шапкой меню */
+.bg-up-menu { top: 0; left: 0; width: 346px; z-index: 2; padding-bottom: 0; } /* левый верхний угол — по углу окна фона */
+.bg-cat { max-height: 600px; overflow-y: auto; scrollbar-width: none; padding: 0 0 12px; }
+.bg-cat::-webkit-scrollbar { display: none; }
+/* отступы — как в меню «⋮» аккордеона (.acc-more): плашка пункта 8 от краёв меню, в пункте 12 слева и 16 справа, иконка 24 + 8 */
+.bg-up .icon-menu__item { padding: 0 16px 0 12px; }
+/* рубрики — под текстом пунктов: 8 + 12 + 24 + 8 = 52 слева, справа — по краю плашки пункта (8) */
+.bg-coll { display: flex; flex-direction: column; gap: 10px; padding: 8px 8px 0 52px; }
+.bg-coll__group { display: flex; flex-direction: column; gap: 6px; }
+.bg-coll__name { font-size: 15px; line-height: 1.4; letter-spacing: -.2115px; color: var(--label); }
+.bg-coll .bg-tile { display: block; width: 100%; height: 77px; }
 .bg-tile { position: relative; border: 1px solid #eaeaea; border-radius: 8px; overflow: hidden; background: #fff var(--img) center / cover; transition: border-color .12s; }
 .bg-tile:hover { border-color: #d2d6da; }
 .bg-tile .bg-tool { position: absolute; right: 5px; top: 5px; opacity: 0; transition: opacity .12s, background-color .12s, box-shadow .12s; }
@@ -1747,23 +1779,26 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .bg-num span { width: 11px; line-height: 24px; }
 .bg-num.no-unit span { visibility: hidden; }
 
-/* Фон-картинка: лежит под контентом отдельным слоем (на нём фильтры «Картинки»); контент, ЦУ и информеры — под забелением 70% */
-.stage.is-bg-img .content { isolation: isolate; }
+/* Фон-картинка: лежит под контентом отдельным слоем (на нём фильтры «Картинки»); страница (контент, ЦУ, информеры) закрывает её подложкой --c-page темы */
+.content { isolation: isolate; }
 .stage.is-bg-img .content::before {
   content: ''; position: absolute; inset: -40px; z-index: -1; pointer-events: none;
   background: var(--bg-tint, linear-gradient(transparent, transparent)), var(--bg-img) center / cover; background-blend-mode: soft-light, normal; opacity: var(--bg-op, 1); filter: var(--bg-filter, none);
 }
-/* Забеление 70% — одним слоем под серединой и информерами (и под аккордеоном, пока он белый 70%, .is-acc-veil): у отдельных
+/* «Растянуть»: аккордеон — часть страницы, картинки под ним нет (иначе она проступает по его краям — полоска 1px слева и сглаживание
+   при масштабировании сцены); под ним остаётся полоса --acc-under, как без картинки */
+.stage.is-bg-img:not(.is-aligned) .content::before { clip-path: inset(0 0 0 calc(40px + var(--acc-gap))); }
+/* Подложка страницы (--c-page темы; фон-картинка её не меняет — картинка видна только за страницей) — одним слоем под серединой и информерами (и под аккордеоном, пока он белый 70%, .is-acc-veil): у отдельных
    полупрозрачных подложек при масштабировании сцены на стыках (дробные пиксели) проступали светлые полосы. */
-.stage.is-bg-img .content::after {
-  content: ''; position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none; background: rgba(255, 255, 255, .7);
+.content::after {
+  content: ''; position: absolute; top: 0; bottom: 0; z-index: -1; pointer-events: none; background: var(--c-page);
   left: calc(var(--acc-gap) + var(--align-shift)); width: calc(var(--mid) + 322px);
 }
-.stage.is-bg-img.is-acc-veil .content::after { left: calc(1px + var(--align-shift)); width: calc(var(--acc-gap) + var(--mid) + 321px); }
+.stage.is-acc-veil .content::after { left: calc(1px + var(--align-shift)); width: calc(var(--acc-gap) + var(--mid) + 321px); }
 /* аккордеон лежит на общем забелении; раскрытая по ховеру панель — поверх середины, ей нужна своя подложка */
 .stage.is-bg-img.is-acc-veil .accordion:not(.is-panel-open) { background: none; }
-/* аккордеон без цвета: раскрытой панели над серединой нужна своя подложка — забеление 70% с размытием контента под ней */
-.stage.is-bg-img.is-acc-clear .accordion.is-panel-open { background: rgba(255, 255, 255, .7); backdrop-filter: blur(20px); }
+/* аккордеон без цвета: раскрытой панели над серединой нужна своя подложка — цвет страницы темы */
+.stage.is-bg-img.is-acc-clear .accordion.is-panel-open { background: var(--c-page); backdrop-filter: blur(20px); }
 
 /* ---------- Сценарий «Админка (Inside)» (Figma xMQ3ZEN4AUINgwjVoxR8hS 18428:12935) ----------
    Экран 1600×843 поверх конструктора; ниже — полоса подложки. Экран — картинка, поверх свёрстана живая часть (у админки — панель «Online»). */
@@ -1819,9 +1854,9 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--bg-tint, linear-gradient(transparent, transparent)), var(--bg-img) center / cover; background-blend-mode: soft-light, normal; opacity: var(--bg-op, 1); filter: var(--bg-filter, none);
 }
-/* забеление 70% под страницей и ЦУ (и под аккордеоном, пока он белый 70%) — как на сцене (.content::after) */
-.stage.is-bg-img .ipv::after { content: ""; position: absolute; left: var(--ipv-acc); top: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: rgba(255, 255, 255, .7); }
-.stage.is-bg-img.is-acc-veil .ipv::after { left: 0; }
+/* подложка страницы под серединой и ЦУ (--c-page темы, и с картинкой; и под аккордеоном без цвета) — как на сцене (.content::after) */
+.ipv::after { content: ""; position: absolute; left: var(--ipv-acc); top: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: var(--c-page); }
+.stage.is-acc-veil .ipv::after { left: 0; }
 .stage.is-bg-img.is-acc-veil .ipv__acc { background: none; }
 .ipv i { display: block; }
 .ipv__acc { flex: none; width: var(--ipv-acc); height: 269.105px; background: var(--acc-bg); }
@@ -1875,8 +1910,8 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
    --ipv-side — аккордеон (--ipv-acc) + ЦУ 92.573; .1506 — половина освободившейся доли (1 − .6988) / 2 */
 .stage.is-aligned .ipv__dash { flex: none; width: calc((100% - var(--ipv-side)) * .6988); }
 .stage.is-aligned .ipv__acc { margin-left: calc((100% - var(--ipv-side)) * .1506 * var(--center)); }
-.stage.is-bg-img.is-aligned .ipv::after { left: calc(var(--ipv-acc) + (100% - var(--ipv-side)) * .1506 * var(--center)); right: auto; width: calc((100% - var(--ipv-side)) * .6988 + 92.573px); }
-.stage.is-bg-img.is-aligned.is-acc-veil .ipv::after { left: calc((100% - var(--ipv-side)) * .1506 * var(--center)); width: calc((100% - var(--ipv-side)) * .6988 + var(--ipv-side)); }
+.stage.is-aligned .ipv::after { left: calc(var(--ipv-acc) + (100% - var(--ipv-side)) * .1506 * var(--center)); right: auto; width: calc((100% - var(--ipv-side)) * .6988 + 92.573px); }
+.stage.is-aligned.is-acc-veil .ipv::after { left: calc((100% - var(--ipv-side)) * .1506 * var(--center)); width: calc((100% - var(--ipv-side)) * .6988 + var(--ipv-side)); }
 .ipv__note { flex: none; display: flex; flex-direction: column; gap: 2.863px; padding: 4.294px; border-radius: 4.329px; background: #fff; }
 .ipv__note i { background: rgba(51, 51, 51, .07); }
 .ipv__cap { position: relative; width: 39.674px; height: 5.29px; border-radius: 54px; }
@@ -2005,14 +2040,13 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 
 .mob { position: absolute; left: 565px; top: 0; width: 400px; bottom: 8px; }
 .mob[hidden] { display: none; }
-.mob__screen { position: absolute; inset: 0; overflow: hidden; border-radius: 8px 0 0 0; background: var(--content-bg); }
-.stage.is-bg-img .mob__screen { background: rgba(255, 255, 255, .7); }
+.mob__screen { position: absolute; inset: 0; overflow: hidden; border-radius: 8px 0 0 0; background: var(--c-page); }
 .mob__page { position: absolute; left: 0; top: 0; display: block; }
 
 /* вкладка «Центр уведомлений» справа от экрана (Figma 18863:28165) — без действий */
 .mob-cu {
   position: absolute; left: 400px; top: 0; width: 31px; height: 160px; padding: 12px 7px;
-  background: var(--content-bg); border-radius: 0 8px 8px 0; /* как фон экрана (в Figma — тот же #f8f8f8) */
+  background: var(--c-page); border-radius: 0 8px 8px 0; /* как фон экрана (в Figma — тот же #f8f8f8) */
   writing-mode: vertical-rl; font-size: 14px; letter-spacing: -.1974px; line-height: 17px; color: #999; white-space: nowrap;
 }
 
