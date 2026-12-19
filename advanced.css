@@ -521,8 +521,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .stage[data-scenario="editor-user"] .ae-brand:hover { border-color: transparent; }
 /* «Пользователь» не добавляет страницы и не настраивает подменю: нет «+» в шапке аккордеона и команд пункта по ховеру */
 .stage[data-scenario="editor-user"] :is(.acc-plus, .acc-cmds, .float-btn--edit) { display: none; } /* и карандаша у подменю */
-/* в меню «⋮» правой панели у пользователя нет «Копировать», «Загрузить», «Опубликовать» */
-.stage[data-scenario="editor-user"] .rp-more-item--admin { display: none; }
+/* У пользователя недоступны «Копировать», «Загрузить» и «Опубликовать». */
+.stage[data-scenario="editor-user"] .rp-more-item--admin,
+.stage[data-scenario="editor-user"] .tb-btn--publish { display: none; }
 
 /* ---------- Середина: общая шапка страницы ---------- */
 .page { display: flex; flex-direction: column; height: 100%; padding-left: 8px; box-sizing: border-box; font-family: "Inter", sans-serif; color: var(--c-text-strong); }
@@ -710,8 +711,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sk-pill--on { background: var(--acc-marker); } /* акцент 1 */
 /* поиск-заглушка (Figma `19519-71393`) */
 .sk-search { flex: none; width: 150px; height: 18px; margin-left: 111px; border-radius: 20px; background: var(--c-sk); }
-/* на скелетоне в правой панели нет фильтра, поиска и настроек */
-.stage.is-skeleton .rp-btn:is([data-rp="filter"], [data-rp="search"], [data-rp="settings"]) { display: none; }
+/* На скелетоне нет фильтра, поиска, отступов между виджетами и команд копирования и загрузки. */
+.stage.is-skeleton .rp-btn:is([data-rp="filter"], [data-rp="search"]),
+.stage.is-skeleton .rp-card--spacing,
+.stage.is-skeleton .rp-more-item--widget-only { display: none; }
 .sk-bar { display: block; height: 10px; border-radius: 16px; background: var(--c-sk); }
 .sk-bar--right { flex: none; width: 40px; margin-left: auto; border-radius: 8px; }
 .sk-bar--tab { width: 50px; }
@@ -770,12 +773,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 .rp-more .ico { transition: color .12s; }
 .rp-more:hover .ico { color: #575757; }
 .rp-more.is-active { background: rgba(51, 51, 51, .05); }
-/* меню «⋮» (Figma vUgZuefpqUuaG2j0DDnEZf 16550:155703): ширина 250, пункт — отступы 12/16, иконка 24 + 8, у «Опубликовать» стрелка-кнопка 32 */
+/* меню «⋮» (Figma vUgZuefpqUuaG2j0DDnEZf 16550:155703): ширина 250, пункт — отступы 12/16, иконка 24 + 8 */
 .mw-menu.rp-more-menu { width: 250px; }
 .mw-menu__item.rp-more-item { padding: 0 16px 0 12px; cursor: default; } /* пункт: 12 слева, 8 + 8 (_closeButtonOffset) справа */
 .rp-more-item .ico24 { flex: none; height: 32px; margin-right: 8px; color: #656c87; } /* icon/secondary_icon-color */
-.rp-more-item__arrow { flex: none; width: 32px; height: 32px; margin: 0 -16px 0 6px; display: flex; align-items: center; justify-content: center; }
-.rp-more-item__arrow .ico { color: #656c87; padding-bottom: 1px; }
 .right-panel__spacer { flex: 1; }
 .rp-help { width: 32px; height: 32px; border-radius: 16px; background: #eeebff; border: 1px solid #d4ccff; display: flex; align-items: center; justify-content: center; transition: background-color .12s; }
 .rp-help:hover { background: #e1dbff; }
