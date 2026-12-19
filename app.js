@@ -767,6 +767,7 @@
     closeBgWin();
     if (tw) closeTabsWin();
     closeLangMenu();
+    closePublishMenu();
     closeItemWin();
   }
 
@@ -930,6 +931,44 @@
     if (!langMenu.hidden && !e.target.closest('#langMenu, #langBtn')) closeLangMenu();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !langMenu.hidden) closeLangMenu(); });
+
+  // Меню публикации в шапке конструктора.
+  const publishBtn = $('#publishBtn');
+  const publishMenu = $('#publishMenu');
+
+  function openPublishMenu() {
+    closeOtherWindows();
+    closeRpMore();
+    publishMenu.hidden = false;
+    publishBtn.classList.add('is-active');
+    publishBtn.setAttribute('aria-expanded', 'true');
+    const r = stageRect(publishBtn);
+    const menu = stageRect(publishMenu);
+    const close = stageRect($('#publishMenuClose'));
+    publishMenu.style.left = Math.round(r.left + r.width / 2 - (close.left - menu.left + close.width / 2)) + 'px';
+    publishMenu.style.top = Math.round(r.top + r.height / 2 - (close.top - menu.top + close.height / 2)) + 'px';
+  }
+
+  function closePublishMenu() {
+    publishMenu.hidden = true;
+    publishBtn.classList.remove('is-active');
+    publishBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  publishBtn.addEventListener('click', () => (publishMenu.hidden ? openPublishMenu() : closePublishMenu()));
+  publishMenu.addEventListener('click', (e) => {
+    if (!e.target.closest('button')) return;
+    closePublishMenu();
+    publishBtn.focus();
+  });
+  stage.addEventListener('mousedown', (e) => {
+    if (!publishMenu.hidden && !e.target.closest('#publishMenu, #publishBtn')) closePublishMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || publishMenu.hidden) return;
+    closePublishMenu();
+    publishBtn.focus();
+  });
 
   // ---------- Окно «Логотип» ----------
   // Логотип — иконка вместо птички в шапке аккордеона. «Загрузка» подставляет случайную иконку из набора.

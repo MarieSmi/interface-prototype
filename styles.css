@@ -1223,6 +1223,9 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .icon-menu__item .ico24 { color: var(--label); margin-right: 8px; }
 .icon-menu__text { padding-top: 1px; font-size: 16px; letter-spacing: -.2256px; color: var(--text); }
 
+.icon-menu.publish-menu { width: max-content; }
+.publish-menu .icon-menu__title { white-space: nowrap; }
+
 /* ---------- Редактор подменю (Figma xMQ3ZEN4AUINgwjVoxR8hS 19234:30493, ховеры 19237:33075) ---------- */
 .sme-shield { position: absolute; inset: 0; z-index: 24; }
 .sme-shield[hidden], .sm-editor[hidden] { display: none; }
