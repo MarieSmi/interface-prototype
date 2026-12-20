@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MarieSmi/ui-kit@1.0.0/components/demo-frame/demo-frame.css">
   <link rel="stylesheet" href="styles.css?v=appearance-scenarios">
   <link rel="stylesheet" href="scenario-group.css?v=appearance-controls">
+  <link rel="stylesheet" href="tabs-navigation.css">
 </head>
 <body>
   <div class="viewport">
@@ -108,11 +109,14 @@
             <div class="tabs-w" id="tabsWidget">
               <div class="pg-tabs" id="tabsList"></div>
               <div class="tabs-w__toolbar">
-                <div class="tabs-w__bar" id="tabsBar">
-                  <button class="tabs-w__btn" type="button" id="tabsPlus" aria-label="Добавить вкладку"><span class="ico24">&#xE95D;</span></button>
-                  <button class="tabs-w__btn" type="button" id="tabsGear" aria-label="Настроить вкладки"><span class="ico24">&#xE75D;</span></button>
-                  <button class="tabs-w__btn tabs-w__btn--del" type="button" id="tabsDel" aria-label="Удалить вкладки"><span class="ico24">&#xEB72;</span></button>
-                  <button class="tabs-w__btn" type="button" id="tabsDots" aria-label="Ещё"><span class="ico24">&#xEAB4;</span></button>
+                <div class="tabs-w__bar" id="tabsBar" role="toolbar" aria-label="Навигация">
+                  <button class="tabs-w__btn" type="button" id="tabsItems" aria-label="Настроить пункты" title="Пункты меню"><span class="ico">&#xEA90;</span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsStyleToggle" aria-label="Выбрать стиль вкладок" title="Стиль"><span class="ico">&#xEBBB;</span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsColorToggle" aria-label="Выбрать цвет вкладок" title="Цвет"><span class="tabs-color__dot"></span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsFont" aria-label="Стили текста" title="Шрифт"><span class="ico24">&#xE764;</span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsPosition" aria-label="Положение" title="Положение"><span class="ico24">&#xE63E;</span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsGear" aria-label="Настроить вкладки" title="Настроить"><span class="ico24">&#xE75D;</span></button>
+                  <button class="tabs-w__btn" type="button" id="tabsDots" aria-label="Ещё" title="Ещё"><span class="ico24">&#xEAB4;</span></button>
                 </div>
               </div>
             </div>
@@ -811,12 +815,11 @@
         </div>
       </div>
 
-      <!-- Окно «Вкладки» (Figma xMQ3ZEN4AUINgwjVoxR8hS 18772:35266): список вкладок / одна вкладка -->
-      <section class="set-win tabs-win" id="tabsWin" hidden aria-label="Вкладки">
+      <!-- Свойства виджета «Навигация» -->
+      <section class="set-win tabs-win" id="tabsWin" hidden aria-labelledby="twTitle">
         <div class="set-win__head">
-          <button class="tw-back" type="button" id="twBack" aria-label="Назад"><img src="assets/img/back-arrow.svg" width="7.5" height="13" alt=""></button>
-          <span class="set-win__title" id="twTitle">Вкладки</span>
-          <button class="tw-plus" type="button" id="twPlus" aria-label="Добавить вкладку"><span class="ico">&#xEADD;</span></button>
+          <span class="set-win__title" id="twTitle">Навигация</span>
+          <button class="tw-plus" type="button" id="twPlus" aria-label="Добавить вкладку" title="Добавить вкладку"><span class="ico">&#xEADD;</span></button>
           <div class="set-win__cmds">
             <button class="sw-reset" type="button" id="twReset" aria-label="Сбросить настройки" disabled><span class="ico24">&#xE629;</span></button>
             <button class="sw-done" type="button" id="twDone" aria-label="Сохранить и закрыть"><span class="ico">&#xE75E;</span></button>
@@ -824,11 +827,54 @@
           </div>
         </div>
         <div class="tw-list" id="twList"></div>
-        <div class="set-win__body tw-edit" id="twEdit">
-          <input class="tw-input" type="text" id="twInput" placeholder="Новая вкладка" spellcheck="false" autocomplete="off">
-          <div class="tw-access"><span class="mw-link">Доступна всем пользователям</span></div>
+        <div class="tw-card tw-view" role="group" aria-labelledby="twViewTitle">
+          <div class="tw-card__title" id="twViewTitle">Вид</div>
+          <div class="tw-view__previews">
+            <span class="tw-view__preview is-current" role="img" aria-label="Горизонтально, текущий вид"><span class="tw-view__horizontal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="tw-view__preview" role="img" aria-label="Вертикально"><span class="tw-view__vertical" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            <span class="tw-view__preview" role="img" aria-label="Бургер"><span class="tw-view__burger" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          </div>
+          <div class="tw-view__display">
+            <label class="tw-checkbox"><input type="checkbox" id="twDisplayText" checked disabled><span>Текст</span></label>
+            <label class="tw-checkbox"><input type="checkbox" id="twDisplayIcon"><span>Иконка</span></label>
+          </div>
         </div>
+        <div class="tw-card tw-style">
+          <div class="tw-style__row"><span>Стиль</span><button class="tw-style__sample" type="button" id="twStyleToggle" aria-label="Выбрать стиль вкладок">Пункт</button><button class="tw-style__arrow" type="button" id="twStyleMore" aria-label="Оформление"><span class="ico">&#xE9AB;</span></button></div>
+          <div class="tw-style__row"><span>Цвет</span><button class="tw-style__color" type="button" id="twColor" aria-label="Выбрать цвет вкладок"></button></div>
+          <div class="tw-style__row"><span>Шрифт</span><button class="tw-style__link" type="button" id="twFont">Основной текст</button></div>
+          <div class="tw-style__row"><span>Размер</span><div class="tw-style__steps"><button type="button" id="twSizeDecrease" aria-label="Уменьшить размер" disabled><span class="ico">&#xEAE5;</span></button><button type="button" id="twSizeIncrease" aria-label="Увеличить размер"><span class="ico">&#xEADD;</span></button></div><button class="tw-style__arrow" type="button" id="twSizeMore" aria-label="Размер и отступы"><span class="ico">&#xE9AB;</span></button></div>
+        </div>
+        <section class="set-win tw-edit-window" id="twEditWindow" hidden aria-label="Свойства вкладки">
+          <div class="set-win__head">
+            <input class="tw-input" type="text" id="twInput" aria-label="Название вкладки" placeholder="Новая вкладка" spellcheck="false" autocomplete="off">
+            <div class="set-win__cmds">
+              <button class="sw-reset" type="button" id="twEditReset" aria-label="Сбросить настройки вкладки" disabled><span class="ico24">&#xE629;</span></button>
+              <button class="sw-done" type="button" id="twEditDone" aria-label="Сохранить и закрыть"><span class="ico">&#xE75E;</span></button>
+              <button class="sw-close" type="button" id="twEditClose" aria-label="Закрыть"><span class="ico24">&#xE66C;</span></button>
+            </div>
+          </div>
+          <div class="set-win__body tw-edit" id="twEdit">
+            <label class="tw-name-field"><span>Тултип</span><input class="tw-input" type="text" id="twTooltip" placeholder="Введите текст" autocomplete="off"></label>
+            <div class="tw-access"><span class="mw-link">Доступна всем пользователям</span></div>
+          </div>
+        </section>
       </section>
+      <div class="icon-menu tabs-quick-menu" id="tabsQuickMenu" hidden>
+        <div class="icon-menu__head">
+          <span class="icon-menu__title" id="tabsQuickTitle"></span>
+          <button class="icon-menu__close" type="button" id="tabsQuickClose" aria-label="Закрыть"><img src="assets/img/close-popup.svg" width="28" height="28" alt=""></button>
+        </div>
+        <div class="icon-menu__list" id="tabsQuickList"></div>
+      </div>
+      <div class="mw-menu tab-row-menu" id="tabRowMenu" hidden>
+        <div class="mw-menu__list">
+          <button class="mw-menu__item" type="button" data-act="edit"><span class="ico24">&#xE75D;</span><span class="mw-menu__text">Настроить</span></button>
+          <button class="mw-menu__item" type="button" data-act="copy"><span class="ico24">&#xE669;</span><span class="mw-menu__text">Дублировать</span></button>
+          <button class="mw-menu__item" type="button" data-act="delete"><span class="ico24">&#xEB72;</span><span class="mw-menu__text">Удалить</span></button>
+        </div>
+        <button class="mw-menu__close" type="button" id="tabRowClose" aria-label="Закрыть"><img src="assets/img/close-menu.svg" width="12" height="12" alt=""></button>
+      </div>
 
       <!-- Окно настроек пункта подменю (Figma 9eLwMJLQCwT0xHKviN2j1P 18562:24378): по ⚙ тулбара виджета редактора,
            в «Настройке аккордеона» и «Подменю → Редактор». Встаёт справа от виджета, как «Вкладки» от виджета вкладок.
@@ -900,8 +946,14 @@
       <!-- Меню «⋯» виджета вкладок (как Figma 18715:98626, только «Добавить» и «Настроить») -->
       <div class="tab-dots" id="tabDotsMenu" hidden>
         <div class="tab-dots__list">
-          <button class="icon-menu__item" type="button" data-act="add"><span class="ico24">&#xE95D;</span><span class="icon-menu__text">Добавить</span></button>
-          <button class="icon-menu__item" type="button" data-act="settings"><span class="ico24">&#xEAA9;</span><span class="icon-menu__text">Настроить</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsItems"><span class="ico24"><span class="ico">&#xEA90;</span></span><span class="icon-menu__text">Пункты меню</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsStyleToggle"><span class="ico24"><span class="ico">&#xEBBB;</span></span><span class="icon-menu__text">Стиль</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsColorToggle"><span class="ico24"><span class="tabs-color__dot"></span></span><span class="icon-menu__text">Цвет</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsFont"><span class="ico24">&#xE764;</span><span class="icon-menu__text">Шрифт</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsPosition"><span class="ico24">&#xE63E;</span><span class="icon-menu__text">Положение</span></button>
+          <button class="icon-menu__item" type="button" data-toolbar-command="tabsGear"><span class="ico24">&#xE75D;</span><span class="icon-menu__text">Настроить</span></button>
+          <button class="icon-menu__item" type="button" data-act="delete"><span class="ico24 tab-dots__delete">&#xEB72;</span><span class="icon-menu__text">Удалить</span></button>
+          <div class="icon-menu__item is-static"><span class="ico24">&#xE628;</span><span class="icon-menu__text">Скачать</span></div>
         </div>
         <button class="mw-menu__close" type="button" id="tabDotsClose" aria-label="Закрыть"><img src="assets/img/close-menu.svg" width="12" height="12" alt=""></button>
       </div>

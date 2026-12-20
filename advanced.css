@@ -589,7 +589,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .tabs-w__btn { display: flex; align-items: center; padding: 4px 6px; transition: background-color .12s; }
 .tabs-w__btn .ico24 { padding-bottom: 1px; }
-.tabs-w__btn--del .ico24 { color: #c2140a; } /* icon/danger_icon-color — как удаление в списке окна «Вкладки» */
 .tabs-w__btn:hover, .tabs-w__btn.is-active { background: var(--pill-hover); } /* наведения в макете нет — как у кнопок шапки */
 /* правка названия по второму клику на активную вкладку — без подчёркивания, только каретка (всегда чёрная) */
 .pg-tab__text.is-editing { outline: none; cursor: text; user-select: text; caret-color: #000; }
@@ -1471,16 +1470,10 @@ button.sm-head:hover .sm-head__title { background: var(--submenu-item-hover); }
 .icon-pick__tab.is-active .ico { color: #cc3d00; } /* text/primary_text-color */
 
 /* ---------- Окно «Вкладки» (Figma xMQ3ZEN4AUINgwjVoxR8hS 18772:35266) ---------- */
-/* экран «список»: заголовок «Вкладки» + «+»; экран «вкладка»: «‹» + «Вкладка», поле названия и доступ */
+/* Список пунктов и свойства навигации. */
 .tabs-win .set-win__title { padding-right: 8px; }
-.tabs-win.is-edit .set-win__title { padding-left: 0; }
-.tw-back { display: none; flex: none; width: 28px; height: 28px; margin: 0 6px 0 8px; border-radius: 50%; align-items: center; justify-content: center; background: #fff; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .1)); }
-.tw-back img { display: block; margin-right: 1px; }
-.tw-back:hover { filter: drop-shadow(0 0 3px rgba(0, 0, 0, .1)) brightness(.97); }
-.tabs-win.is-edit .tw-back { display: flex; }
 .tw-plus { flex: none; height: 24px; padding: 0 10px; border-radius: 100px; display: flex; align-items: center; background: rgba(51, 51, 51, .05); transition: background-color .12s; }
 .tw-plus:hover, .tw-plus.is-active { background: rgba(51, 51, 51, .1); } /* наведения в макете нет — подобрано */
-.tabs-win.is-edit .tw-plus, .tabs-win.is-edit .tw-list, .tabs-win:not(.is-edit) .tw-edit { display: none; }
 
 .tw-list { display: flex; flex-direction: column; padding: 12px 0 8px; background: #fff; border-radius: 8px; }
 .tw-row { position: relative; display: flex; align-items: center; height: 31px; padding: 3px 12px 4px; background: #fff; cursor: pointer; transition: background-color .12s; }
