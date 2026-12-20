@@ -167,7 +167,7 @@
     ],
     team: [
       { label: 'Design', name: 'Смирнова Мария', links: [
-        { title: 'Описание', href: 'https://project.sbis.ru/shared/disk/b5420018-3bcf-4a21-943d-7e19e3e7273a' },
+        { title: 'Описание', href: 'https://project.saby.ru/shared/disk/400d5985-5c1f-49db-8235-c388df0232ea' },
         { title: 'Разработка макета', href: 'https://online.sbis.ru/opendoc.html?guid=01a0b8a6-0896-7495-b6ef-bb87253c728a&client=3' },
       ] },
       { label: 'Develop' },
