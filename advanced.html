@@ -54,7 +54,7 @@
             <div class="pill-group pill-group--r12">
               <button class="tb-btn" type="button" id="undoBtn" aria-label="Отменить" disabled><span class="ico">&#xE6CF;</span></button>
               <button class="tb-btn" type="button" id="redoBtn" aria-label="Повторить" disabled><span class="ico">&#xE6CA;</span></button>
-              <button class="tb-btn" type="button"><span class="ico">&#xE629;</span></button>
+              <button class="tb-btn" type="button" id="resetBtn" aria-label="Сбросить изменения" title="Сбросить изменения" aria-expanded="false" aria-controls="resetMenu"><span class="ico">&#xE629;</span></button>
               <button class="tb-btn tb-btn--publish" type="button" id="publishBtn" aria-label="Опубликовать" title="Опубликовать" aria-expanded="false" aria-controls="publishMenu"><span class="ico">&#xE631;</span></button>
               <button class="tb-btn tb-btn--zoom" type="button">100%</button>
             </div>
@@ -670,6 +670,17 @@
 
       <!-- Выпадающий список «Состояние панели» -->
       <!-- Меню «Язык» (Figma 16065:176561): только ховеры, выбор не меняет язык; строка выбранного языка — на высоте кнопки, ✕ меню — поверх ✕ шапки -->
+      <div class="icon-menu publish-menu" id="resetMenu" role="group" aria-labelledby="resetMenuTitle" hidden>
+        <div class="icon-menu__head">
+          <span class="icon-menu__title" id="resetMenuTitle">Сбросить изменения</span>
+          <button class="icon-menu__close" type="button" id="resetMenuClose" aria-label="Закрыть"><img src="assets/img/close-popup.svg" width="28" height="28" alt=""></button>
+        </div>
+        <div class="icon-menu__list">
+          <button class="icon-menu__item" type="button"><span class="icon-menu__text">Все</span></button>
+          <button class="icon-menu__item" type="button"><span class="icon-menu__text">Текущего дашборда</span></button>
+          <button class="icon-menu__item" type="button"><span class="icon-menu__text">Темы оформления</span></button>
+        </div>
+      </div>
       <div class="icon-menu publish-menu" id="publishMenu" role="group" aria-labelledby="publishMenuTitle" hidden>
         <div class="icon-menu__head">
           <span class="icon-menu__title" id="publishMenuTitle">Опубликовать изменения</span>
